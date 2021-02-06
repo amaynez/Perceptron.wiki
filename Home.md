@@ -8,7 +8,7 @@ The neuron is called Perceptron and has 3 inputs and weights to calculate its ou
 
     Input 3 or the bias is required for lines that do not cross the origin (0,0)
 
-The Perceptron starts with random float weights from -1 to 1 for each input and learns using 1,000 random points per each iteration.
+The Perceptron starts with weights set to zero and learns using 1,000 random points per each iteration.
 
 The output of the perceptron is calculated based on the following
     if x * weight_x + y weight_y + weight_bias is positive then 1 else -1
@@ -16,12 +16,13 @@ The output of the perceptron is calculated based on the following
 The error for each point is calculated as the expected outcome of the perceptron minus the real outcome therefore there are only 3 possible error values:
 
     Expected    Calculated  Error
-    1           -1          2
+    1           -1          1
     1           1           0
     -1          -1          0
-    -1          1           -2
+    -1          1           -1
 
 With every point that is learned if the error is not 0 the weights are adjusted according to:
+
     New_weight = Old_weight + error * input * learning_rate
     for example: New_weight_x = Old_weight_x + error * x * learning rate
 
